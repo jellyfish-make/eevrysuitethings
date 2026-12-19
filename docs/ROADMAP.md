@@ -8,6 +8,7 @@
 6. Formato progetto semplice e versionato: completato.
 7. Secondo scheletro Compositing: in corso, L0 documentale.
 8. Codec opzionali e moduli video, VFX e animazione, uno alla volta.
+9. Revisione completa del codice dopo i prossimi aggiornamenti.
 
 ## Stato attuale
 
