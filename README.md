@@ -18,20 +18,26 @@ Prototipo preliminare, nessuna release pubblicata.
 
 Riferimenti principali: workflow di editing lineare di Sony Vegas/Sonic Foundry Vegas e prime versioni di Adobe Premiere. Il codice è originale in C.
 
-Attualmente sono disponibili cut e concat su YUV420p non compresso via CLI, con I/O a streaming.
+Attualmente sono disponibili cut e concat su YUV420p non compresso via CLI, con I/O a streaming e formato progetto YUVPROJ 1.
 
 Obiettivi a breve termine:
 
-- definire la scala di fedeltà per l'editing;
-- aggiungere un formato progetto semplice e versionato;
-- estendere le operazioni con import e trim;
+- confermare la scala di fedeltà per l'editing;
+- estendere la timeline con import e trim;
 - verificare il comportamento su file più grandi.
+
+### Strumento 02 – Compositing (scheletro)
+
+Riferimento principale: primi Nuke, per il compositing a nodi.
+
+Stato: L0, solo scheletro documentale.
 
 ## Documentazione
 
 - [Modello di fedeltà](docs/FEDELTA.md)
 - [Scheda tipo modulo](docs/MODULO_TEMPLATE.md)
 - [Strumento 01 – Editing YUV](docs/moduli/01-editing-yuv.md)
+- [Strumento 02 – Compositing](docs/moduli/02-compositing.md)
 
 ## Build
 
@@ -46,6 +52,8 @@ make benchmark
 ```sh
 build/engine cut INPUT OUTPUT WIDTH HEIGHT START COUNT
 build/engine concat INPUT_A INPUT_B OUTPUT WIDTH HEIGHT
+build/engine project-create OUTPUT WIDTH HEIGHT INPUT START COUNT
+build/engine project-info PROJECT
 build/engine version
 ```
 
