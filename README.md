@@ -14,6 +14,11 @@ Suite sperimentale open source per strumenti leggeri, veloci e professionali, is
 
 Prototipo YUV420p non compresso con cut e concat via CLI. L'I/O usa streaming a un frame alla volta; test unitari e benchmark sono inclusi.
 
+## Documentazione
+
+- [Modello di fedeltà](docs/FEDELTA.md)
+- [Scheda tipo modulo](docs/MODULO_TEMPLATE.md)
+
 ## Build
 
 ```sh
