@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "engine.h"
+#include "project.h"
 #include "sequence_io.h"
 
 static void print_usage(void)
@@ -12,6 +13,8 @@ static void print_usage(void)
             "Usage:\n"
             "  engine cut INPUT OUTPUT WIDTH HEIGHT START COUNT\n"
             "  engine concat INPUT_A INPUT_B OUTPUT WIDTH HEIGHT\n"
+            "  engine project-create OUTPUT WIDTH HEIGHT INPUT START COUNT\n"
+            "  engine project-info PROJECT\n"
             "  engine version\n");
 }
 
@@ -88,6 +91,57 @@ static int concat_command(int argc, char **argv)
     return 0;
 }
 
+static int project_create_command(int argc, char **argv)
+{
+    YuvProject project = {0};
+    uint32_t width;
+    uint32_t height;
+    size_t start;
+    size_t count;
+    EngineStatus status;
+
+    if (argc != 8 || !parse_u32(argv[3], &width) || !parse_u32(argv[4], &height)
+        || !parse_size(argv[6], &start) || !parse_size(argv[7], &count) || count == 0) {
+        print_usage();
+        return 2;
+    }
+    project.width = width;
+    project.height = height;
+    status = yuv_project_add_clip(&project, argv[5], start, count);
+    if (status == ENGINE_OK) {
+        status = yuv_project_write(argv[2], &project);
+    }
+    yuv_project_free(&project);
+    if (status != ENGINE_OK) {
+        fprintf(stderr, "engine: project-create failed with status %d\n", (int)status);
+        return 1;
+    }
+    return 0;
+}
+
+static int project_info_command(int argc, char **argv)
+{
+    YuvProject project = {0};
+    EngineStatus status;
+    size_t index;
+
+    if (argc != 3) {
+        print_usage();
+        return 2;
+    }
+    status = yuv_project_read(argv[2], &project);
+    if (status != ENGINE_OK) {
+        fprintf(stderr, "engine: project-info failed with status %d\n", (int)status);
+        return 1;
+    }
+    printf("YUVPROJ 1\nwidth %lu\nheight %lu\n", (unsigned long)project.width, (unsigned long)project.height);
+    for (index = 0; index < project.clip_count; ++index) {
+        printf("clip %s %zu %zu\n", project.clips[index].path, project.clips[index].start_frame, project.clips[index].frame_count);
+    }
+    yuv_project_free(&project);
+    return 0;
+}
+
 int main(int argc, char **argv)
 {
     if (argc == 2 && strcmp(argv[1], "version") == 0) {
@@ -99,6 +153,12 @@ int main(int argc, char **argv)
     }
     if (argc >= 2 && strcmp(argv[1], "concat") == 0) {
         return concat_command(argc, argv);
+    }
+    if (argc >= 2 && strcmp(argv[1], "project-create") == 0) {
+        return project_create_command(argc, argv);
+    }
+    if (argc >= 2 && strcmp(argv[1], "project-info") == 0) {
+        return project_info_command(argc, argv);
     }
     print_usage();
     return 2;

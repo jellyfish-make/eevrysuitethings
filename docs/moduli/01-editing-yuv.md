@@ -13,13 +13,13 @@
 
 ## Stato attuale
 
-- Livello raggiunto: L1, prototipo preliminare; nessuna release pubblicata.
-- Comportamenti implementati: cut e concat YUV420p via CLI, I/O a streaming.
-- Limiti: solo YUV420p non compresso, dimensioni pari, nessun audio, codec o GUI.
-- Prossimo passo: definire la scala definitiva e aggiungere un formato progetto semplice e versionato.
+- Livello raggiunto: L2, prototipo preliminare; nessuna release pubblicata.
+- Comportamenti implementati: cut e concat YUV420p via CLI, I/O a streaming, formato progetto YUVPROJ 1 con project-create e project-info.
+- Limiti: solo YUV420p non compresso, dimensioni pari, percorsi dei clip senza spazi, nessun audio, codec o GUI.
+- Prossimo passo: timeline con import e trim.
 
 ## Verifica
 
 - Test: `make test`.
 - Benchmark: `make benchmark`.
-- Smoke test CLI di cut e concat.
+- Smoke test CLI di cut, concat, project-create e project-info.
