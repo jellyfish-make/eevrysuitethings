@@ -42,7 +42,7 @@ int main(void)
     YuvSequence mismatch = {0};
     size_t frame_size;
 
-    assert(strcmp(engine_version(), "0.2.0-yuv-prototype") == 0);
+    assert(strcmp(engine_version(), "0.3.0-streaming-yuv") == 0);
     assert(yuv_frame_size(4, 2, &frame_size) == ENGINE_OK);
     assert(frame_size == 12);
     assert(yuv_frame_size(3, 2, &frame_size) == ENGINE_INVALID_ARGUMENT);

@@ -5,7 +5,7 @@
 
 const char *engine_version(void)
 {
-    return "0.2.0-yuv-prototype";
+    return "0.3.0-streaming-yuv";
 }
 
 static int multiply_size(size_t first, size_t second, size_t *result)
