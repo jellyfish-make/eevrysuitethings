@@ -3,15 +3,16 @@ CFLAGS ?= -std=c11 -Wall -Wextra -Werror -pedantic -O2
 CPPFLAGS ?= -Isrc
 BUILD_DIR := build
 
-ENGINE_SOURCES := src/main.c src/engine.c
+ENGINE_SOURCES := src/main.c src/engine.c src/sequence_io.c
 TEST_SOURCES := tests/test_engine.c src/engine.c
+IO_TEST_SOURCES := tests/test_sequence_io.c src/engine.c src/sequence_io.c
 BENCHMARK_SOURCES := tests/benchmark_engine.c src/engine.c
 
 .PHONY: all test benchmark clean
 
 all: $(BUILD_DIR)/engine
 
-$(BUILD_DIR)/engine: $(ENGINE_SOURCES) src/engine.h
+$(BUILD_DIR)/engine: $(ENGINE_SOURCES) src/engine.h src/sequence_io.h
 	mkdir -p $(BUILD_DIR)
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(ENGINE_SOURCES) -o $@
 
@@ -19,12 +20,17 @@ $(BUILD_DIR)/test_engine: $(TEST_SOURCES) src/engine.h
 	mkdir -p $(BUILD_DIR)
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(TEST_SOURCES) -o $@
 
+$(BUILD_DIR)/test_sequence_io: $(IO_TEST_SOURCES) src/engine.h src/sequence_io.h
+	mkdir -p $(BUILD_DIR)
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(IO_TEST_SOURCES) -o $@
+
 $(BUILD_DIR)/benchmark_engine: $(BENCHMARK_SOURCES) src/engine.h
 	mkdir -p $(BUILD_DIR)
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(BENCHMARK_SOURCES) -o $@
 
-test: $(BUILD_DIR)/test_engine
+test: $(BUILD_DIR)/test_engine $(BUILD_DIR)/test_sequence_io
 	./$(BUILD_DIR)/test_engine
+	./$(BUILD_DIR)/test_sequence_io
 
 benchmark: $(BUILD_DIR)/benchmark_engine
 	./$(BUILD_DIR)/benchmark_engine

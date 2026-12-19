@@ -13,7 +13,8 @@
 
 - formato YUV420p non compresso;
 - larghezza e altezza devono essere pari;
-- cut copia un blocco contiguo di frame;
-- concat unisce due sequenze con le stesse dimensioni;
-- la destinazione deve essere zero-inizializzata e liberata con `yuv_sequence_free`;
-- la CLI legge l'intero file in memoria; lo streaming sarà il passo successivo.
+- `engine` espone le operazioni su sequenze in memoria;
+- `sequence_io` implementa cut e concat su file con un buffer di un frame;
+- la CLI usa `sequence_io`, quindi non carica l'intero file in memoria;
+- la destinazione in memoria deve essere zero-inizializzata e liberata con `yuv_sequence_free`;
+- input e output non possono coincidere.
