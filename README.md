@@ -20,20 +20,35 @@ Riferimenti principali: workflow di editing lineare di Sony Vegas/Sonic Foundry 
 
 Attualmente sono disponibili cut e concat su YUV420p non compresso via CLI, con I/O a streaming e formato progetto YUVPROJ 1.
 
-Obiettivi a breve termine:
-
-- confermare la scala di fedeltà per l'editing;
-- estendere la timeline con import e trim;
-- verificare il comportamento su file più grandi.
-
 ### Strumento 02 – Compositing (scheletro)
 
 Riferimento principale: primi Nuke, per il compositing a nodi.
 
 Stato: L0, solo scheletro documentale.
 
+## Passi completati
+
+- scheletro C con Makefile e test automatici;
+- cut/concat YUV in memoria e I/O streaming su file;
+- modello di fedeltà e schede modulo;
+- Strumento 01 Editing YUV con formato progetto YUVPROJ 1;
+- Strumento 02 Compositing con scheletro documentale L0.
+
+## Obiettivi a breve termine
+
+- confermare le scale di fedeltà per i predecessori;
+- estendere Editing YUV con import e trim;
+- implementare il primo scheletro CLI di Compositing;
+- verificare il comportamento su file più grandi;
+- fare una revisione completa del codice dopo i prossimi aggiornamenti.
+
+## Spirito e continuità
+
+È un progetto personale e sperimental. Può essere interrotto o abbandonato; la documentazione serve a riprendere con chiarezza. Nessuna release, manutenzione o continuità è garantita. Dettagli in [Informazioni di progetto](docs/PROJECT.md).
+
 ## Documentazione
 
+- [Informazioni di progetto](docs/PROJECT.md)
 - [Modello di fedeltà](docs/FEDELTA.md)
 - [Scheda tipo modulo](docs/MODULO_TEMPLATE.md)
 - [Strumento 01 – Editing YUV](docs/moduli/01-editing-yuv.md)
