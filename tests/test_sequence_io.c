@@ -56,6 +56,43 @@ static void assert_file_frame(const char *path, size_t frame_size, size_t frame_
     assert(fclose(file) == 0);
 }
 
+static void test_large_files(void)
+{
+    const char *large_a = "build/io-large-a.yuv";
+    const char *large_b = "build/io-large-b.yuv";
+    const char *large_joined = "build/io-large-joined.yuv";
+    const char *large_cut = "build/io-large-cut.yuv";
+    const uint32_t width = 320;
+    const uint32_t height = 240;
+    const size_t frames = 30;
+    size_t frame_size;
+
+    remove(large_a);
+    remove(large_b);
+    remove(large_joined);
+    remove(large_cut);
+    assert(yuv_frame_size(width, height, &frame_size) == ENGINE_OK);
+
+    write_frames(large_a, width, height, frames, 50);
+    write_frames(large_b, width, height, frames, 100);
+    assert(yuv_file_concat(large_a, large_b, large_joined, width, height) == ENGINE_OK);
+    assert_file_size(large_joined, 2 * frames * frame_size);
+    assert_file_frame(large_joined, frame_size, 0, 50);
+    assert_file_frame(large_joined, frame_size, frames - 1, 50 + frames - 1);
+    assert_file_frame(large_joined, frame_size, frames, 100);
+    assert_file_frame(large_joined, frame_size, 2 * frames - 1, 100 + frames - 1);
+
+    assert(yuv_file_cut(large_joined, large_cut, width, height, 10, 20) == ENGINE_OK);
+    assert_file_size(large_cut, 20 * frame_size);
+    assert_file_frame(large_cut, frame_size, 0, 60);
+    assert_file_frame(large_cut, frame_size, 19, 79);
+
+    remove(large_a);
+    remove(large_b);
+    remove(large_joined);
+    remove(large_cut);
+}
+
 int main(void)
 {
     const char *source = "build/io-source.yuv";
@@ -101,5 +138,7 @@ int main(void)
     remove(first);
     remove(second);
     remove(joined);
+
+    test_large_files();
     return 0;
 }

@@ -20,6 +20,8 @@
 
 ## Verifica
 
-- Test: `make test`.
+- Test automatici: `make test`.
 - Benchmark: `make benchmark`.
 - Smoke test CLI di cut, concat, project-create e project-info.
+- Test manuale su Windows/MSYS2: build e test superati; `concat` produce `out.yuv` di 36 byte, `cut` produce `cut.yuv` di 12 byte; `project-info` mostra `YUVPROJ 1`, width 4, height 2, clip `a.yuv` 0 2.
+- Test automatico su file più grandi: 320×240, 30 frame per file, concat e cut verificati.
