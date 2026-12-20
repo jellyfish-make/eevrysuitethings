@@ -24,7 +24,7 @@ Attualmente sono disponibili cut e concat su YUV420p non compresso via CLI, con 
 
 Riferimento principale: primi Nuke, per il compositing a nodi.
 
-Stato: L1, grafo di nodi in memoria con demo CLI.
+Stato: L2, caricamento primo frame YUV in un nodo con demo CLI.
 
 ## Passi completati
 
@@ -32,13 +32,13 @@ Stato: L1, grafo di nodi in memoria con demo CLI.
 - cut/concat YUV in memoria e I/O streaming su file;
 - modello di fedeltà e schede modulo;
 - Strumento 01 Editing YUV con formato progetto YUVPROJ 1;
-- Strumento 02 Compositing con grafo nodi in memoria e demo CLI;
+- Strumento 02 Compositing con grafo nodi, caricamento immagine YUV e demo CLI (L2);
 - test manuali su Windows/MSYS2 e test automatico su file più grandi.
 
 ## Test manuale su Windows/MSYS2
 
 - Build e test automatici: superati.
-- `version`: `0.5.0-compositing-skeleton`.
+- `version` nel test manuale: `0.5.0-compositing-skeleton`.
 - `comp-demo`: `CompGraph` con nodi `image` e `merge`.
 - `concat`: `out.yuv` di 36 byte.
 - `cut`: `cut.yuv` di 12 byte.
@@ -49,7 +49,7 @@ Stato: L1, grafo di nodi in memoria con demo CLI.
 
 - confermare le scale di fedeltà per i predecessori;
 - estendere Editing YUV con import e trim;
-- avviare le nuove basi Compositing L2;
+- estendere Compositing con effetti e keyframe;
 - fare una revisione completa del codice dopo i prossimi aggiornamenti.
 
 ## Spirito e continuità
@@ -80,6 +80,7 @@ build/engine concat INPUT_A INPUT_B OUTPUT WIDTH HEIGHT
 build/engine project-create OUTPUT WIDTH HEIGHT INPUT START COUNT
 build/engine project-info PROJECT
 build/engine comp-demo
+build/engine comp-image-demo IMAGE WIDTH HEIGHT
 build/engine version
 ```
 

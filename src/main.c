@@ -17,6 +17,7 @@ static void print_usage(void)
             "  engine project-create OUTPUT WIDTH HEIGHT INPUT START COUNT\n"
             "  engine project-info PROJECT\n"
             "  engine comp-demo\n"
+            "  engine comp-image-demo IMAGE WIDTH HEIGHT\n"
             "  engine version\n");
 }
 
@@ -181,6 +182,31 @@ static int comp_demo_command(int argc, char **argv)
     return 0;
 }
 
+static int comp_image_demo_command(int argc, char **argv)
+{
+    CompGraph graph = {0};
+    uint32_t width;
+    uint32_t height;
+    EngineStatus status;
+
+    if (argc != 5 || !parse_u32(argv[3], &width) || !parse_u32(argv[4], &height)) {
+        print_usage();
+        return 2;
+    }
+    status = comp_graph_add_image_node(&graph, "image", argv[2], width, height);
+    if (status != ENGINE_OK) {
+        fprintf(stderr, "engine: comp-image-demo failed with status %d\n", (int)status);
+        comp_graph_free(&graph);
+        return 1;
+    }
+    printf("CompGraph\nnode image %lux%lu frame=%zu\n",
+           (unsigned long)graph.nodes[0].image->width,
+           (unsigned long)graph.nodes[0].image->height,
+           graph.nodes[0].image->frame_size);
+    comp_graph_free(&graph);
+    return 0;
+}
+
 int main(int argc, char **argv)
 {
     if (argc == 2 && strcmp(argv[1], "version") == 0) {
@@ -201,6 +227,9 @@ int main(int argc, char **argv)
     }
     if (argc >= 2 && strcmp(argv[1], "comp-demo") == 0) {
         return comp_demo_command(argc, argv);
+    }
+    if (argc >= 2 && strcmp(argv[1], "comp-image-demo") == 0) {
+        return comp_image_demo_command(argc, argv);
     }
     print_usage();
     return 2;
