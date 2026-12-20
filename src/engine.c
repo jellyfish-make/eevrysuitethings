@@ -5,7 +5,7 @@
 
 const char *engine_version(void)
 {
-    return "0.4.0-project-format";
+    return "0.5.0-compositing-skeleton";
 }
 
 static int multiply_size(size_t first, size_t second, size_t *result)

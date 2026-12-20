@@ -11,13 +11,13 @@ Strumenti leggeri, veloci, precisi e professionali, con un'interfaccia spartana.
 - I/O streaming su file con un buffer di un frame;
 - modello di fedeltà e scheda tipo modulo;
 - Strumento 01 Editing YUV: cut/concat YUV420p e formato progetto YUVPROJ 1;
-- Strumento 02 Compositing: scheletro documentale L0.
+- Strumento 02 Compositing: grafo nodi in memoria e demo CLI (L1).
 
 ## Obiettivi a breve termine
 
 - confermare le scale di fedeltà per Sony Vegas/Premiere e primi Nuke;
 - estendere Editing YUV con import e trim;
-- implementare il primo scheletro CLI di Compositing;
+- estendere Compositing con caricamento immagini YUV;
 - verificare il comportamento su file più grandi;
 - fare una revisione completa del codice dopo i prossimi aggiornamenti.
 

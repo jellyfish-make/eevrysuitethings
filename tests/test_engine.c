@@ -42,7 +42,7 @@ int main(void)
     YuvSequence mismatch = {0};
     size_t frame_size;
 
-    assert(strcmp(engine_version(), "0.4.0-project-format") == 0);
+    assert(strcmp(engine_version(), "0.5.0-compositing-skeleton") == 0);
     assert(yuv_frame_size(4, 2, &frame_size) == ENGINE_OK);
     assert(frame_size == 12);
     assert(yuv_frame_size(3, 2, &frame_size) == ENGINE_INVALID_ARGUMENT);
