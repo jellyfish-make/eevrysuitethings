@@ -24,7 +24,7 @@ Attualmente sono disponibili cut e concat su YUV420p non compresso via CLI, con 
 
 Riferimento principale: primi Nuke, per il compositing a nodi.
 
-Stato: L0, solo scheletro documentale.
+Stato: L1, grafo di nodi in memoria con demo CLI.
 
 ## Passi completati
 
@@ -32,13 +32,13 @@ Stato: L0, solo scheletro documentale.
 - cut/concat YUV in memoria e I/O streaming su file;
 - modello di fedeltà e schede modulo;
 - Strumento 01 Editing YUV con formato progetto YUVPROJ 1;
-- Strumento 02 Compositing con scheletro documentale L0.
+- Strumento 02 Compositing con grafo nodi in memoria e demo CLI.
 
 ## Obiettivi a breve termine
 
 - confermare le scale di fedeltà per i predecessori;
 - estendere Editing YUV con import e trim;
-- implementare il primo scheletro CLI di Compositing;
+- estendere Compositing con caricamento immagini YUV;
 - verificare il comportamento su file più grandi;
 - fare una revisione completa del codice dopo i prossimi aggiornamenti.
 
@@ -69,6 +69,7 @@ build/engine cut INPUT OUTPUT WIDTH HEIGHT START COUNT
 build/engine concat INPUT_A INPUT_B OUTPUT WIDTH HEIGHT
 build/engine project-create OUTPUT WIDTH HEIGHT INPUT START COUNT
 build/engine project-info PROJECT
+build/engine comp-demo
 build/engine version
 ```
 

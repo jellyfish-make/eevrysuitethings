@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "compositing.h"
 #include "engine.h"
 #include "project.h"
 #include "sequence_io.h"
@@ -15,6 +16,7 @@ static void print_usage(void)
             "  engine concat INPUT_A INPUT_B OUTPUT WIDTH HEIGHT\n"
             "  engine project-create OUTPUT WIDTH HEIGHT INPUT START COUNT\n"
             "  engine project-info PROJECT\n"
+            "  engine comp-demo\n"
             "  engine version\n");
 }
 
@@ -142,6 +144,43 @@ static int project_info_command(int argc, char **argv)
     return 0;
 }
 
+static int comp_demo_command(int argc, char **argv)
+{
+    CompGraph graph = {0};
+    const char *merge_inputs[] = {"image"};
+    EngineStatus status;
+    size_t node_index;
+    size_t input_index;
+
+    (void)argv;
+    if (argc != 2) {
+        print_usage();
+        return 2;
+    }
+    status = comp_graph_add_node(&graph, "image", NULL, 0);
+    if (status == ENGINE_OK) {
+        status = comp_graph_add_node(&graph, "merge", merge_inputs, 1);
+    }
+    if (status != ENGINE_OK) {
+        fprintf(stderr, "engine: comp-demo failed with status %d\n", (int)status);
+        comp_graph_free(&graph);
+        return 1;
+    }
+    printf("CompGraph\n");
+    for (node_index = 0; node_index < graph.node_count; ++node_index) {
+        printf("node %s", graph.nodes[node_index].name);
+        if (graph.nodes[node_index].input_count > 0) {
+            printf(" inputs=");
+            for (input_index = 0; input_index < graph.nodes[node_index].input_count; ++input_index) {
+                printf("%s%s", input_index > 0 ? "," : "", graph.nodes[node_index].inputs[input_index]);
+            }
+        }
+        printf("\n");
+    }
+    comp_graph_free(&graph);
+    return 0;
+}
+
 int main(int argc, char **argv)
 {
     if (argc == 2 && strcmp(argv[1], "version") == 0) {
@@ -159,6 +198,9 @@ int main(int argc, char **argv)
     }
     if (argc >= 2 && strcmp(argv[1], "project-info") == 0) {
         return project_info_command(argc, argv);
+    }
+    if (argc >= 2 && strcmp(argv[1], "comp-demo") == 0) {
+        return comp_demo_command(argc, argv);
     }
     print_usage();
     return 2;
