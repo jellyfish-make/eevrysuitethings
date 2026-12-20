@@ -32,14 +32,24 @@ Stato: L1, grafo di nodi in memoria con demo CLI.
 - cut/concat YUV in memoria e I/O streaming su file;
 - modello di fedeltà e schede modulo;
 - Strumento 01 Editing YUV con formato progetto YUVPROJ 1;
-- Strumento 02 Compositing con grafo nodi in memoria e demo CLI.
+- Strumento 02 Compositing con grafo nodi in memoria e demo CLI;
+- test manuali su Windows/MSYS2 e test automatico su file più grandi.
+
+## Test manuale su Windows/MSYS2
+
+- Build e test automatici: superati.
+- `version`: `0.5.0-compositing-skeleton`.
+- `comp-demo`: `CompGraph` con nodi `image` e `merge`.
+- `concat`: `out.yuv` di 36 byte.
+- `cut`: `cut.yuv` di 12 byte.
+- `project-info`: `YUVPROJ 1`, width 4, height 2, clip `a.yuv` 0 2.
+- File di test: `a.yuv` 24 byte, `b.yuv` 12 byte, `test.yuvproj` 46 byte.
 
 ## Obiettivi a breve termine
 
 - confermare le scale di fedeltà per i predecessori;
 - estendere Editing YUV con import e trim;
-- estendere Compositing con caricamento immagini YUV;
-- verificare il comportamento su file più grandi;
+- avviare le nuove basi Compositing L2;
 - fare una revisione completa del codice dopo i prossimi aggiornamenti.
 
 ## Spirito e continuità
