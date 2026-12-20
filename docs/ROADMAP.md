@@ -8,10 +8,11 @@
 6. Formato progetto semplice e versionato: completato.
 7. Secondo scheletro Compositing: in corso, L1 grafo nodi.
 8. Test su file più grandi: completato.
-9. Nuove basi Compositing L2: prossimo.
-10. Codec opzionali e moduli video, VFX e animazione, uno alla volta.
-11. Revisione completa del codice dopo i prossimi aggiornamenti.
+9. Nuove basi Compositing L2: completato.
+10. Compositing L3: effetti e keyframe: prossimo.
+11. Codec opzionali e moduli video, VFX e animazione, uno alla volta.
+12. Revisione completa del codice dopo i prossimi aggiornamenti.
 
 ## Stato attuale
 
-Strumento 01 Editing YUV: prototipo L2 con test manuali e test su file più grandi. Strumento 02 Compositing: scheletro L1 con grafo nodi in memoria. Prossimo passo: nuove basi Compositing L2. Nessuna release pubblicata.
+Strumento 01 Editing YUV: prototipo L2 con test manuali e test su file più grandi. Strumento 02 Compositing: scheletro L2 con caricamento del primo frame YUV. Prossimo passo: effetti e keyframe per Compositing. Nessuna release pubblicata.
